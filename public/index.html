@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Northline Estates, a fictional real-estate collection. Explore, save, and compare architecturally distinctive homes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Northline Estates — A finer way to live</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#collection">Skip to property collection</a>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Northline Estates home"><img src="assets/mark.svg" width="44" height="44" alt=""><span>NORTHLINE<small>ESTATES</small></span></a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button>
+    <nav id="main-nav" aria-label="Main navigation"><a href="#collection">Properties</a><a href="#approach">Our approach</a><a href="#consultation">Contact</a></nav>
+    <button class="nav-saved" id="header-saved" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.1-8.8 9.4-8.8 9.4S3.2 12.7 3.2 8.6a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z"/></svg> Saved <span id="saved-count" class="nav-count">0</span></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="assets/hero.webp" alt="A modern glass residence with illuminated interiors and an outdoor pool at sunset" width="1920" height="1280" fetchpriority="high">
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <p class="eyebrow hero-eyebrow"><span class="line"></span> CURATED ARCHITECTURE. EXCEPTIONAL LIVING.</p>
+    <h1 id="hero-title">A finer way<br> <em>to live.</em></h1>
+    <p class="hero-description">Distinctive residences, thoughtful design, and spaces that feel infinitely yours.</p>
+    <a class="button primary" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-meta"><span><i></i> THE NORTHLINE COLLECTION</span><span>01 — EVENING EDITION</span></div>
+</section>
+
+<section class="search-shell container" aria-label="Property search">
+  <form id="quick-search" class="quick-search">
+    <label><span>LOCATION</span><select id="quick-location"><option value="all">All locations</option><option value="Lahore">Lahore</option><option value="Islamabad">Islamabad</option><option value="Karachi">Karachi</option></select></label>
+    <label><span>PROPERTY TYPE</span><select id="quick-type"><option value="all">Any property type</option><option value="Villa">Villa</option><option value="Townhouse">Townhouse</option><option value="Apartment">Apartment</option></select></label>
+    <label><span>MAXIMUM PRICE</span><select id="quick-price"><option value="all">Any budget</option><option value="5">PKR 5 crore</option><option value="8">PKR 8 crore</option><option value="12">PKR 12 crore</option></select></label>
+    <button class="button dark" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg> Search homes <span aria-hidden="true">↗</span></button>
+  </form>
+  <div class="search-note"><span>DESIGN-LED RESIDENCES</span><span>PRIVATE COLLECTION · FICTIONAL LISTINGS</span></div>
+</section>
+
+<section class="collection container" id="collection">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="line"></span> 01 / THE COLLECTION</p><h2>Homes with <em>character.</em></h2></div>
+    <p>An architectural collection for every kind of life. Explore houses, contemporary apartments and thoughtfully composed urban homes.</p>
+  </div>
+  <div class="filter-panel">
+    <div class="filter-tabs" role="group" aria-label="Filter property category">
+      <button type="button" data-type="all" class="tab active" aria-pressed="true">All homes</button>
+      <button type="button" data-type="Villa" class="tab" aria-pressed="false">Villas</button>
+      <button type="button" data-type="Apartment" class="tab" aria-pressed="false">Apartments</button>
+      <button type="button" data-type="Townhouse" class="tab" aria-pressed="false">Townhouses</button>
+      <button type="button" id="saved-filter" class="tab" aria-pressed="false">Saved homes</button>
+    </div>
+    <div class="filters">
+      <label class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search by name, location, or feature</span><input id="query" type="search" placeholder="Search name or location" maxlength="100" autocomplete="off"></label>
+      <label><span class="sr-only">Filter by location</span><select id="location"><option value="all">All locations</option><option value="Lahore">Lahore</option><option value="Islamabad">Islamabad</option><option value="Karachi">Karachi</option></select></label>
+      <label><span class="sr-only">Filter maximum price</span><select id="price"><option value="all">Any budget</option><option value="5">Up to 5 crore</option><option value="8">Up to 8 crore</option><option value="12">Up to 12 crore</option></select></label>
+      <label><span class="sr-only">Sort homes</span><select id="sort"><option value="featured">Featured</option><option value="low">Price low to high</option><option value="high">Price high to low</option><option value="area">Largest area</option></select></label>
+      <button type="button" id="clear" class="text-btn">Reset</button>
+    </div>
+  </div>
+  <div class="results-line"><p id="results" role="status" aria-live="polite"></p><span>All prices in PKR crore</span></div>
+  <div id="properties" class="grid"></div>
+  <noscript><p class="empty">This interactive property demo needs JavaScript enabled to filter listings and preview features.</p></noscript>
+  <div id="no-results" class="empty" hidden><h3>No matching properties.</h3><p>Try removing a filter or broadening your search.</p><button class="button dark" id="clear-empty" type="button">Reset all filters <span>↗</span></button></div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="approach-photo"><img src="assets/lounge.webp" alt="An elegant living room with soft natural light and sculptural furniture" width="1200" height="679" loading="lazy"><span>THE INTERIOR EDIT / DESIGN INSPIRATION</span></div>
+  <div class="approach-copy"><p class="eyebrow"><span class="line"></span> 02 / OUR APPROACH</p><h2>Luxury in <em>the details.</em></h2><p>Architecture should make life more beautiful. We bring light, materials and perspective together in a collection that puts the way you live first.</p><div class="approach-list"><div><span>01.</span> A curated, not crowded, collection.</div><div><span>02.</span> Spaces shaped by light and landscape.</div><div><span>03.</span> An intentional journey from search to viewing.</div></div><a class="button outline-light" href="#consultation">Start your journey <span aria-hidden="true">↗</span></a></div>
+</section>
+
+<section class="consultation container" id="consultation">
+  <div class="consult-copy"><p class="eyebrow"><span class="line"></span> 03 / PRIVATE VIEWING</p><h2>Come home to <em>something special.</em></h2><p>Discover a simpler, more considered way to explore your next home. Preview the private-viewing request experience below.</p><div class="consult-image"><img src="assets/dining.webp" alt="A contemporary dining space with panoramic mountain views" width="1200" height="679" loading="lazy"><span>DESIGN INSPIRATION / THE VIEW</span></div></div>
+  <form id="inquiry" class="inquiry" aria-describedby="demo-note">
+    <h3>Book a private viewing.</h3><p id="demo-note">Experience the inquiry flow in this fictional portfolio demo. No information is collected, stored or transmitted.</p>
+    <label>Choose a residence<select id="inquiry-property" required><option value="">Select a property</option></select></label>
+    <div class="form-row"><label>Preferred day<select id="inquiry-day" required><option value="">Select day</option><option>Weekday</option><option>Weekend</option></select></label><label>Preferred time<select id="inquiry-time" required><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
+    <label>Viewing format<select id="inquiry-format" required><option value="">Select format</option><option>In person</option><option>Virtual tour</option></select></label>
+    <label class="checkbox"><input id="inquiry-ack" type="checkbox" required> I understand that this is a demonstration, not a real booking.</label>
+    <button class="button dark" type="submit">Preview viewing request <span aria-hidden="true">↗</span></button>
+    <p id="form-result" class="form-result" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+<div class="container footer-main"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="44" height="44"><span>NORTHLINE<small>ESTATES</small></span></a><p>A fictional concept in design-led real estate.</p><div><a href="#collection">Properties</a><a href="#approach">Approach</a><a href="#consultation">Contact</a><a href="#top">Back to top ↑</a></div></div>
+<div class="container footer-bottom"><p>© 2026 NORTHLINE ESTATES · PORTFOLIO DEMO</p><p>All listings, prices, property names and locations are fictional; photos are independent design references.</p></div>
+</footer>
+
+<div class="compare-tray" id="compare-tray" hidden role="region" aria-label="Comparison selection"><div><strong id="compare-count">0 selected</strong><span id="compare-names"></span></div><div class="tray-actions"><button id="compare-clear" type="button" class="text-btn">Clear</button><button id="compare-open" type="button" class="button primary" disabled>Compare homes <span aria-hidden="true">↗</span></button></div></div>
+<div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+
+<dialog id="detail-dialog" aria-labelledby="detail-title">
+ <div class="dialog-top"><span>THE NORTHLINE COLLECTION / DESIGN REFERENCES</span><button class="close" type="button" id="detail-close" aria-label="Close property details">×</button></div>
+ <div class="gallery"><img id="detail-image" src="assets/hero.webp" alt="" width="1920" height="1280"><button class="gallery-prev" id="gallery-prev" type="button" aria-label="Previous image">‹</button><button class="gallery-next" id="gallery-next" type="button" aria-label="Next image">›</button><p class="gallery-counter" id="gallery-counter"></p><p class="gallery-caption" id="gallery-caption"></p></div>
+ <div class="detail-content"><div class="detail-title-row"><div><p class="eyebrow" id="detail-location"></p><h2 id="detail-title"></h2></div><p id="detail-price" class="detail-price"></p></div><div id="detail-facts" class="detail-facts"></div><p id="detail-description"></p><div class="detail-features" id="detail-features"></div><p class="disclaimer">Fictional listing. Gallery imagery is independent architectural inspiration, not verified imagery of an actual property.</p><button class="button dark" id="detail-inquiry" type="button">Preview a private viewing <span aria-hidden="true">↗</span></button></div>
+</dialog>
+<dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-top"><span>THE COLLECTION / COMPARE</span><button class="close" id="compare-close" type="button" aria-label="Close comparison">×</button></div><div class="compare-content"><h2 id="compare-title">A closer <em>look.</em></h2><p>Compare the concept homes side by side.</p><div id="compare-grid" class="compare-grid"></div></div></dialog>
+</body>
+</html>
